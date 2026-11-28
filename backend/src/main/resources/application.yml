@@ -1,0 +1,40 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: omnistore-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/omnistore}
+    username: ${DATABASE_USERNAME:${DB_USERNAME:postgres}}
+    password: ${DATABASE_PASSWORD:${DB_PASSWORD:postgres}}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 0
+      idle-timeout: 120000
+      max-lifetime: 240000
+      connection-timeout: 30000
+      keepalive-time: 60000
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,https://*.vercel.app}
+  cache:
+    ttl-minutes: 10
+  auth:
+    token-secret: ${JWT_SECRET:${ADMIN_TOKEN_SECRET:omnistore-dev-secret-key-change-in-production-2026}}
+    token-ttl-hours: 24
+
+logging:
+  level:
+    com.omnistore: INFO
